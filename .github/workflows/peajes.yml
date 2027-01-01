@@ -1,0 +1,36 @@
+# Revisa las tarifas de peaje del MOP y actualiza peajes.json, que la app descarga sola.
+name: Actualizar peajes
+on:
+  schedule:
+    - cron: '23 11 * * 1'      # todos los lunes
+    - cron: '23 11 * 1 0,2-6'    # y cada día de enero, cuando cambian las tarifas
+  workflow_dispatch:            # botón "Run workflow" para hacerlo a mano
+  push:
+    branches: [main]
+    paths: [actualizar_peajes.py, .github/workflows/peajes.yml]
+permissions:
+  contents: write
+  issues: write
+concurrency: peajes
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils
+      - run: python3 actualizar_peajes.py
+      # Guardar la fecha en cada revisión también evita que GitHub pause el robot por 60 días sin actividad.
+      - name: Guardar
+        run: |
+          git config user.name 'Robot de peajes'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add peajes.json estado.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Revisar tarifas de peaje"
+          git pull -q --rebase && git push -q
+      - name: Avisar
+        if: hashFiles('aviso.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title 'Peajes por revisar' --body-file aviso.md

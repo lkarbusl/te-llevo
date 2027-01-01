@@ -6,7 +6,19 @@ App Android para cotizar y registrar viajes. Muestra la ruta en el mapa, calcula
 
 Descarga [te-llevo.apk](te-llevo.apk) en el teléfono y ábrelo. Necesita Android 8 o superior.
 
+## Peajes
+
+`peajes.json` se actualiza solo: GitHub ejecuta `actualizar_peajes.py` cada lunes, y a diario en enero, para leer las [tarifas del MOP](https://concesiones.mop.gob.cl/peajes-y-porticos/). Si algo no calza, conserva el precio anterior y abre un aviso en Issues. Para ejecutarlo a mano: Actions, Actualizar peajes, Run workflow.
+
+Posición de las plazas: Overture Maps y © colaboradores de OpenStreetMap (ODbL).
+
 ## Cambios
+
+### Versión 1.4
+
+- Las tarifas de peaje se actualizan solas: un robot en tu GitHub lee las del MOP y la app las recibe.
+- Si cambia el año y aún no hay tarifa nueva, o no tienes señal, la app estima el reajuste y te lo indica.
+- Corregidos los peajes de la zona de Antofagasta.
 
 ### Versión 1.3
 
