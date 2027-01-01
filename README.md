@@ -8,6 +8,13 @@ Descarga [te-llevo.apk](te-llevo.apk) en el teléfono y ábrelo. Necesita Androi
 
 ## Cambios
 
+### Versión 1.3
+
+- La app detecta los peajes de tu ruta, de ida y de vuelta, y los suma al precio con las tarifas del MOP.
+- La cotización del cliente muestra cuánto es de peajes. Puedes ocultarlo en Ajustes.
+- Puedes corregir el precio de un peaje, y la app lo recuerda.
+- Si pasas por una autopista con TAG, te avisa para que agregues ese cobro.
+
 ### Versión 1.2
 
 - Anota tus cargas de combustible en Resumen y la app calcula los km por litro reales de cada auto.
